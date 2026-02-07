@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Open Cheyyu ✨</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sacramento&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<style>
+/* ================= GLOBAL THEME ================= */
+body{
+  margin:0;
+  font-family:'Segoe UI',sans-serif;
+  color:#fff;
+  overflow:hidden;
+  background:linear-gradient(270deg,#ff6ec4,#7873f5,#42e695,#ff6ec4);
+  background-size:600% 600%;
+  animation:bgMove 18s ease infinite;
+}
+@keyframes bgMove{
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+
+/* Floating decorations */
+.decor{
+  position:absolute;
+  width:12px;
+  height:12px;
+  background:rgba(255,255,255,0.6);
+  border-radius:50%;
+  animation:float 10s linear infinite;
+}
+@keyframes float{
+  from{transform:translateY(100vh);}
+  to{transform:translateY(-100vh);}
+}
+
+.page{
+  display:none;
+  height:100vh;
+  width:100vw;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  text-align:center;
+  padding:20px;
+  backdrop-filter:blur(4px);
+}
+.page.active{display:flex;}
+
+button{
+  margin-top:20px;
+  padding:10px 22px;
+  border:none;
+  border-radius:25px;
+  background:#ffd369;
+  color:#000;
+  font-size:16px;
+  cursor:pointer;
+  box-shadow:0 0 15px rgba(255,211,105,0.8);
+}
+
+/* ================= CANDLE ================= */
+.candle{width:12px;height:60px;background:#fde68a;position:relative;margin:20px auto;}
+.flame{
+  width:14px;height:20px;background:orange;border-radius:50%;
+  position:absolute;top:-20px;left:-1px;
+  animation:flicker 1s infinite;
+}
+@keyframes flicker{0%{opacity:1;}50%{opacity:.6;}100%{opacity:1;}}
+
+/* ================= CAKE ================= */
+.cake-img{
+  width:180px;
+  border-radius:16px;
+  animation:cakeFloat 2.5s ease-in-out infinite;
+}
+@keyframes cakeFloat{
+  0%{transform:translateY(0);}
+  50%{transform:translateY(-10px);}
+  100%{transform:translateY(0);}
+}
+
+.cake-container{position:relative;display:inline-block;}
+.cake-slice{
+  position:absolute;
+  width:80px;
+  right:-90px;
+  top:60px;
+  opacity:0;
+  transform:scale(.5);
+  transition:all .6s ease;
+}
+.slice-text{font-size:20px;color:#ffeaa7;opacity:0;transition:.6s;}
+
+/* ================= STARS ================= */
+.stars{
+  display:grid;
+  grid-template-columns:repeat(2,80px);
+  gap:40px;
+  margin-top:20px;
+}
+.star{font-size:40px;cursor:pointer;}
+
+/* ================= GIFTS ================= */
+.gifts{display:flex;gap:40px;margin-top:30px;}
+.gift{font-size:60px;cursor:pointer;transition:.3s;}
+.gift:hover{transform:scale(1.2);}
+.surprise-text{margin-top:20px;font-size:18px;color:#ffeaa7;min-height:40px;}
+
+/* ================= FINAL IMAGE ================= */
+#page6{
+  justify-content:center;
+  padding:20px;
+}
+.final-img{
+  max-width:95vw;
+  max-height:80vh;
+  object-fit:contain;
+  border-radius:20px;
+  box-shadow:0 10px 40px rgba(0,0,0,.25);
+  background:#fffdf8;
+}
+</style>
+</head>
+
+<body>
+
+<script>
+for(let i=0;i<40;i++){
+  let d=document.createElement("div");
+  d.className="decor";
+  d.style.left=Math.random()*100+"vw";
+  d.style.animationDuration=(5+Math.random()*10)+"s";
+  document.body.appendChild(d);
+}
+</script>
+
+<!-- Page 1 -->
+<div class="page active" id="page1">
+<h1>🎉Yappie Yappie Birthday pandhi!!🎉</h1>
+<p>Edho ala oka look esey😅.</p>
+<button onclick="nextPage()">Vellu</button>
+</div>
+
+<!-- Page 2 -->
+<div class="page" id="page2">
+<h1>🕯️ Blow the Candle</h1>
+<div class="candle"><div class="flame" id="flame"></div></div>
+<button onclick="blowCandle()">candle ni oodu</button>
+</div>
+
+<!-- Page 3 -->
+<div class="page" id="page3">
+<h1>🎂 Cut the Cake</h1>
+<div class="cake-container">
+  <img src="cake.png" class="cake-img">
+  <img src="slice.png" class="cake-slice" id="cakeSlice">
+</div>
+<p id="sliceText" class="slice-text">mukka 🍰 neeke enjoyy!!😉</p>
+<button onclick="cutCake()">cut cheyy</button>
+<button id="nextBtnCake" onclick="nextPage()" style="display:none;">Vellu</button>
+</div>
+
+<!-- Page 4 -->
+<div class="page" id="page4">
+<h1>stars ni click cheyyu!!</h1>
+<div class="stars">
+  <div class="star" onclick="reveal(this,'How can you smile like that? Even time stops running after seeing your smile 💫')">⭐</div>
+  <div class="star" onclick="reveal(this,'How beautiful you are… Even the most beautiful moon 🌙 has dark spots, but you don’t ✨')">⭐</div>
+  <div class="star" onclick="reveal(this,'Looking at the list of girls more beautiful than you, Surprisingly!!! its a blank . No one can be more beautiful than you 🤌😍')">⭐</div>
+</div>
+<p id="starMessage"></p>
+<button onclick="nextPage()">Vellu</button>
+</div>
+
+<!-- Page 5 -->
+<div class="page" id="page5">
+<h1>🎁 A Small Surprise</h1>
+<div class="gifts">
+  <div class="gift" onclick="openGiftText('Congratulations!! on your achievement of completing 21 years 🥳')">🎁</div>
+  <div class="gift" onclick="openGiftText('Kindhana vellu ni nokkuu 😁')">🎁</div>
+</div>
+<div class="surprise-text" id="surpriseText"></div>
+<button onclick="showFinal()">Vellu</button>
+</div>
+
+<!-- Page 6 -->
+<div class="page" id="page6">
+<h1>Akari Raatha 💖</h1>
+<canvas id="finalCanvas" style="display:none;"></canvas>
+<img id="finalImage" class="final-img">
+<p>Happy Birthday pandhiiii 🎈</p>
+</div>
+
+<script>
+let current=1;
+function nextPage(){
+  document.getElementById("page"+current).classList.remove("active");
+  current++;
+  document.getElementById("page"+current).classList.add("active");
+}
+function blowCandle(){
+  document.getElementById("flame").style.display="none";
+  setTimeout(nextPage,800);
+}
+function cutCake(){
+  let s=document.getElementById("cakeSlice");
+  let t=document.getElementById("sliceText");
+  let b=document.getElementById("nextBtnCake");
+  s.style.opacity="1";
+  s.style.transform="scale(1) translateX(10px)";
+  t.style.opacity="1";
+  setTimeout(()=>b.style.display="inline-block",600);
+}
+function reveal(el,msg){
+  document.getElementById("starMessage").innerText=msg;
+  el.style.transform="scale(1.3)";
+}
+function openGiftText(t){
+  document.getElementById("surpriseText").innerText=t;
+}
+function showFinal(){
+  document.getElementById("page5").classList.remove("active");
+  document.getElementById("page6").classList.add("active");
+
+  Promise.all([
+    loadFont("Sacramento"),
+    loadFont("Pacifico"),
+    loadFont("Dancing Script")
+  ]).then(() => {
+    generateFinalImage();
+  });
+}
+
+
+function wrapText(ctx,text,x,y,maxWidth,lineHeight){
+  const words=text.split(" ");
+  let line="";
+  for(let i=0;i<words.length;i++){
+    let test=line+words[i]+" ";
+    if(ctx.measureText(test).width>maxWidth && i>0){
+      ctx.fillText(line,x,y);
+      line=words[i]+" ";
+      y+=lineHeight;
+    }else line=test;
+  }
+  ctx.fillText(line,x,y);
+  return y;
+}
+function loadFont(fontName) {
+  return document.fonts.load(`1em ${fontName}`);
+}
+function generateFinalImage(){
+  const canvas=document.getElementById("finalCanvas");
+  const ctx=canvas.getContext("2d");
+
+  const mobile=window.innerWidth<600;
+  canvas.width=mobile?720:900;
+  canvas.height=mobile?1150:1250;
+
+  ctx.fillStyle="#fffdf9";
+  ctx.fillRect(0,0,canvas.width,canvas.height);
+
+  ctx.strokeStyle="#d6336c";
+  ctx.lineWidth=5;
+  ctx.strokeRect(28,28,canvas.width-56,canvas.height-56);
+
+  ctx.textAlign="center";
+  ctx.fillStyle="#b91c1c";
+  ctx.font=mobile?"40px Pacifico":"48px Pacifico";
+  ctx.fillText("okka 1 min",canvas.width/2,110);
+
+  ctx.strokeStyle="#f3a6c8";
+  ctx.beginPath();
+  ctx.moveTo(canvas.width/2-120,135);
+  ctx.lineTo(canvas.width/2+120,135);
+  ctx.stroke();
+
+  /* BODY TEXT — Sacramento */
+  ctx.fillStyle="#2f2f2f";
+  ctx.font=mobile?"30px Sacramento":"34px Sacramento";
+
+  const paras=[
+    "Pandhi!!...",
+    "Neek iroju edho chaala chepdam anukunna gani emo teliyatle...",
+    "Poni ala cheyyaku, ila cheyyaku, ledhante ala cheyyu, ila cheyyu ani emaina chepdam anna em undavu.",
+    "Endhukante nuvvu mister perfect 😅.",
+    "Neekem cheppanavasaram ledhu ani anta anukoku.",
+    "Ni pandhi moham daana eppudu ela untavo neeke teliyani tingari dhaanivi nuvvu...",
+    "Chaa sadism ledhanukunna, psycho kante darunam ga behave chesthav kadhe.",
+    "Sarele....oka maata anna baadha padak !!",
+    "Ellappudu nek nachina vallatho, nuvvu navvuthu, vallani navvisthu, andham ga, anandhamga bathuku bidda!!",
+    "Sare mari unta... ☺️",
+    "Once Again",
+    "Many many more happy returns of the day 🎈"
+  ];
+
+  let y=190;
+  paras.forEach(p=>{
+    y=wrapText(ctx,p,canvas.width/2,y,mobile?520:640,mobile?40:46);
+    y+=mobile?40:46;
+  });
+
+  /* SIGNATURE — Sacramento */
+  ctx.textAlign="right";
+  ctx.fillStyle="#7a1025";
+  ctx.font=mobile?"34px Sacramento":"38px Sacramento";
+  ctx.fillText("~ itlu ni Varadha",canvas.width-(mobile?70:95),y+30);
+
+  document.getElementById("finalImage").src=canvas.toDataURL();
+}
+</script>
+
+</body>
+</html>
